@@ -17,7 +17,7 @@ namespace TestTask.Editable
             Instance = this;
         }
 
-        // This is called by the button
+        // This is called by the button to set the collor
         public void RequestColors()
         {
             ClientPacketsHandler.SendColorRequest();
@@ -27,10 +27,11 @@ namespace TestTask.Editable
         public void SetColors(List<Color> colors)
         {
             _currentColors = colors;
-            UpdateUI();
+            ShowColor();
         }
 
-        private void UpdateUI()
+        // update the sprite with color
+        private void ShowColor()
         {
             for (int i = 0; i < colorSlots.Count; i++)
             {

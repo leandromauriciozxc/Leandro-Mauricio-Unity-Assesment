@@ -15,7 +15,7 @@ namespace TestTask.Editable
 
             ClientManager.Instance.SetClientLogInStatus(responseCode, clientId);
         }
-        // STEP 6: Client receives colors from server
+        //Client receives colors from server
         public static void ColorResponseReceived(Packet packet)
         {
             int count = packet.ReadInt();
@@ -51,9 +51,20 @@ namespace TestTask.Editable
 
             ClientMobsManager.Instance.CreateOrUpdateMonster(id, type, max, current);
         }
+        //sends color request
         public static void SendColorRequest()
         {
             Packet packet = new Packet(3); // 3 = RequestColor packet ID
+            ClientManager.Instance.PacketSenderClient.SendToServer(packet);
+        }
+        //sends monster damage request
+        public static void SendMonsterDamage(int monsterId, float damage)
+        {
+            Packet packet = new Packet(5); // 5 = MonsterDamageRequest
+
+            packet.Write(monsterId);
+            packet.Write(damage);
+
             ClientManager.Instance.PacketSenderClient.SendToServer(packet);
         }
         #endregion

@@ -20,13 +20,16 @@ namespace TestTask.Editable
 
         [Header("UI")]
         [SerializeField]
-        private Image ImageMonsterContaier;          // monster portrait 
+        private Image ImageMonsterContaier;
         [SerializeField]
-        private Image healthFillImage;       // used image fill
+        private Image healthFillImage;
         [SerializeField]
-        private TMP_Text MonsterText; // monster name
+        private TMP_Text MonsterText;
+        [SerializeField]
+        private float Damage;
 
         private MonsterData Monster;
+        private MonsterNames PrevMonsterType;
 
         [Header("Monster Sprites")]
         public List<MonsterSpriteEntry> MonsterImages; //list for monsters images
@@ -71,6 +74,16 @@ namespace TestTask.Editable
 
         }
 
+        // Called by UI button
+        public void DealDamage()
+        {
+            if (Monster == null) // safety check
+                return;
+
+            float damageAmount = Damage; 
+
+            ClientPacketsHandler.SendMonsterDamage(Monster.MonsterId, damageAmount);
+        }
 
         private void Awake()
         {

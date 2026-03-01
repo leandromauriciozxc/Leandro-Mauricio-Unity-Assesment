@@ -19,6 +19,7 @@ namespace TestTask.Editable
                 SendMonsterSpawn(monster);
             }
         }
+        //sends monster data 
         public static void SendMonsterSpawn(MonsterData monster)
         {
             using (Packet packet = new Packet(2))
@@ -56,6 +57,24 @@ namespace TestTask.Editable
             }
 
             ServerMock.Instance.PacketSenderServer.SendToClient(response);
+        }
+        //receiving monster damage 
+        public static void MonsterDamageReceived(Packet packet)
+        {
+            int monsterId = packet.ReadInt();
+            float damage = packet.ReadFloat();
+
+            var monster = ServerMock.Instance.ServerMobsManager.MonsterData;
+
+            if (monster.MonsterId != monsterId)
+                return;
+
+            monster.TakeDamage(damage);
+
+            //to update the monster
+            var updatedMonster = ServerMock.Instance.ServerMobsManager.MonsterData;
+
+            SendMonsterSpawn(updatedMonster);
         }
         #endregion
 

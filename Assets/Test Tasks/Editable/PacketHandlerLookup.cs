@@ -17,6 +17,8 @@ namespace TestTask.Editable
         public static Dictionary<int, PacketHandler> OnServerPacketHandlers = new Dictionary<int, PacketHandler>()
         {
             {1, ServerPacketsHandler.LoginRequest},
+            {3, ServerPacketsHandler.ColorRequestReceived},
+            {5, ServerPacketsHandler.MonsterDamageReceived}
         };
     }
 }
